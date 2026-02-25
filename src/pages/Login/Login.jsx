@@ -1,0 +1,99 @@
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import "./Login.css";
+
+export default function Login() {
+  const navigate = useNavigate();
+  const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleLogin = async () => {
+    if (!email || !password) {
+      toast.warning("Please enter email and password");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const response = await fetch(`${BASE_URL}/admin/auth/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Login failed");
+      }
+
+      // ✅ save tokens
+      localStorage.setItem("accessToken", data.data.accessToken);
+      localStorage.setItem("refreshToken", data.data.refreshToken);
+
+      toast.success("Login successful 🎉");
+
+      // small delay for UX
+      setTimeout(() => {
+        navigate("/dashboard");
+      }, 800);
+    } catch (err) {
+      toast.error(err.message || "Invalid credentials");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="login-wrapper">
+      <div className="login-card">
+        <h1 className="crm-logo">CRM</h1>
+
+        <h2 className="login-heading">Log in account</h2>
+        <p className="login-subtext">
+          Welcome back! Please enter your details.
+        </p>
+
+        <div className="form-group">
+          <label>Email / Username</label>
+          <input
+            type="text"
+            placeholder="Enter email / username"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </div>
+
+        <div className="form-group">
+          <label>Password</label>
+          <input
+            type="password"
+            placeholder="********"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </div>
+
+        <div className="forgot-password d-flex justify-content-end mb-2">
+          <button
+            onClick={() => navigate("/forgot-password")}
+            className="btn btn-sm btn-primary"
+          >
+            Forgot Password?
+          </button>
+        </div>
+
+        <button className="login-btn" onClick={handleLogin} disabled={loading}>
+          {loading ? "Signing in..." : "Sign in"}
+        </button>
+      </div>
+    </div>
+  );
+}
