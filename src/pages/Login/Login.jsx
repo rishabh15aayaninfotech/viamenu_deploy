@@ -43,6 +43,7 @@ export default function Login() {
       // small delay for UX
       setTimeout(() => {
         navigate("/dashboard");
+        window.location.reload();
       }, 800);
     } catch (err) {
       toast.error(err.message || "Invalid credentials");
