@@ -14,9 +14,11 @@ import {
   FaLeaf,
   FaDrumstickBite,
   FaSeedling,
+  FaTag,
 } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import logo from "./images/logo.png"
 
 export default function Sidebar({ collapsed, onClose }) {
   const navigate = useNavigate();
@@ -34,7 +36,7 @@ export default function Sidebar({ collapsed, onClose }) {
     <aside className="crm-sidebar">
       {/* HEADER */}
       <div className="sidebar-header">
-        <div className="logo">CRM</div>
+        <div className="logo"><img src={logo} alt="logo" className="img-fluid mb-2"/></div>
         <button className="sidebar-close" onClick={onClose}>
           <FaTimes />
         </button>
@@ -180,6 +182,15 @@ export default function Sidebar({ collapsed, onClose }) {
             </NavLink>
           </div>
         )}
+
+        <NavLink
+          to="/tags"
+          className="menu-item"
+          onClick={onClose}
+        >
+          <FaTag />
+          {!collapsed && <span>Tags</span>}
+        </NavLink>
 
       </nav>
 

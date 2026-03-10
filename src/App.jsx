@@ -17,6 +17,8 @@ import Cuisine from "./pages/FoodType/Cuisine/Cuisine";
 import DishType from "./pages/FoodType/DishType/DishType";
 import DietType from "./pages/FoodType/DietType/DietType";
 import AllRestaurants from "./pages/AllRestaurants/AllRestaurants";
+import Tags from "./pages/Tags/Tags";
+import RestaurantDetails from "./pages/AllRestaurants/RestaurantDetails";
 
 
 
@@ -38,12 +40,14 @@ export default function App() {
             <Route path="/change-password" element={<ChangePassword />} />
             <Route path="/my-profile" element={<MyProfile />} />
             <Route path="/restaurant/restaurants-list" element={<AllRestaurants />} />
+            <Route path="/restaurants/restaurant-details/:id" element={<RestaurantDetails />} />
             <Route path="/restaurant/types" element={<RestaurantType />} />
             <Route path="/restaurant/service-type" element={<ServiceType />} />
             <Route path="/restaurant/business-type" element={<BusinessType />} />
             <Route path="/restaurant/food-type/cuisine" element={<Cuisine />} />
             <Route path="/restaurant/food-type/dish-type" element={<DishType />} />
             <Route path="/restaurant/food-type/diet-type" element={<DietType />} />
+            <Route path="/tags" element={<Tags />} />
           </Route>
         </Route>
       </Routes>

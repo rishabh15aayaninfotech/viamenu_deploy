@@ -1,2 +1,1 @@
-export const isAuthenticated = () =>
-  !!localStorage.getItem("accessToken");
+export const isAuthenticated = () => !!localStorage.getItem("accessToken");

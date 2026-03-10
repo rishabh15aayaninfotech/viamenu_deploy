@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import "./Login.css";
-
+import logo from "./images/logo.png"
 export default function Login() {
   const navigate = useNavigate();
   const BASE_URL = import.meta.env.VITE_API_BASE_URL;
@@ -39,11 +39,10 @@ export default function Login() {
       localStorage.setItem("refreshToken", data.data.refreshToken);
 
       toast.success("Login successful 🎉");
-
+      
       // small delay for UX
       setTimeout(() => {
-        navigate("/dashboard");
-        window.location.reload();
+        window.location.href = "/dashboard";
       }, 800);
     } catch (err) {
       toast.error(err.message || "Invalid credentials");
@@ -55,9 +54,9 @@ export default function Login() {
   return (
     <div className="login-wrapper">
       <div className="login-card">
-        <h1 className="crm-logo">CRM</h1>
+        <h1 className="crm-logo"><img src={logo} alt="logo" className="img-fluid mb-2" width={300}/></h1>
 
-        <h2 className="login-heading">Log in account</h2>
+        <h2 className="login-heading">Log in to Admin Dashboard</h2>
         <p className="login-subtext">
           Welcome back! Please enter your details.
         </p>
